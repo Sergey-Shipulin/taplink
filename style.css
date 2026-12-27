@@ -1,3 +1,6 @@
+@font-face{font-family:Onest;src:url(onest-cyrillic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;src:url(onest-cyrillic-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0460-048F,U+0492-04AF,U+04B2-052F}
+@font-face{font-family:Onest;src:url(onest-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
 @font-face{font-family:Manrope;src:url(manrope-cyrillic.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Manrope;src:url(manrope-latin.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193}
 @font-face{font-family:Unbounded;src:url(unbounded-cyrillic.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -6,6 +9,7 @@
 *{box-sizing:border-box;margin:0}
 html{background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%}
 body{position:relative;min-height:100vh;min-height:100dvh;overflow-x:hidden;color:var(--text);font:400 15px/1.4 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+html[lang=kk] body{font-family:Onest,Manrope,system-ui,sans-serif}
 a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 svg{display:block}
 .bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
@@ -13,6 +17,12 @@ svg{display:block}
 .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;background-position:center top;opacity:.6;-webkit-mask:radial-gradient(ellipse 60% 55% at 50% 50%,#000,transparent);mask:radial-gradient(ellipse 60% 55% at 50% 50%,#000,transparent)}
 .page{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;max-width:460px;min-height:inherit;margin:0 auto;padding:24px 16px 40px}
 .logo{font-weight:700;font-size:16px;line-height:22px;letter-spacing:.18em;margin-right:-.18em}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:40px;padding:0 4px}
+.langs{display:flex;padding:3px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface)}
+.langs[hidden]{display:none}
+.langs button{min-width:44px;height:34px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--soft);font:700 13px/1 Manrope,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s,background .25s}
+.langs button[aria-pressed=true]{color:#fff;background:var(--grad)}
+h1 b,.btn b{font-weight:inherit}
 .cards{display:grid;gap:16px;width:100%}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:32px;min-width:0}
 .profile{display:flex;flex-direction:column;gap:24px;padding:16px 16px 20px}
@@ -46,6 +56,7 @@ footer{font-weight:500;font-size:13px;color:var(--muted);text-align:center}
 .primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px -6px rgba(155,26,255,.8),inset 0 1px 0 rgba(255,255,255,.25)}
 .secondary:hover{border-color:rgba(224,140,255,.5);background:rgba(255,255,255,.05)}
 .ghost:hover{background:var(--tint)}
+.langs button:hover{color:#fff}
 .row:hover{background:rgba(255,255,255,.04)}
 .row:hover .ico{background:rgba(155,26,255,.32)}
 .btn:hover i,.row:hover>i{transform:translateX(4px)}
@@ -60,7 +71,7 @@ footer{font-weight:500;font-size:13px;color:var(--muted);text-align:center}
 .links{padding:16px 8px 16px 16px}
 }
 @media(prefers-reduced-motion:no-preference){
-.logo,.card,footer{animation:rise .7s var(--ease) both}
+.top,.card,footer{animation:rise .7s var(--ease) both}
 .profile{animation-delay:.08s}.links{animation-delay:.16s}footer{animation-delay:.24s}
 }
 @media(prefers-reduced-motion:reduce){.orbit{animation:none;transform:rotate(56deg)}*{transition:none!important}}
