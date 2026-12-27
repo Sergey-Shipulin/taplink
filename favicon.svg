@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0B0A0E"/>
+  <rect x="5" y="5" width="502" height="502" rx="107" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="10"/>
+  <!-- буква «Ш» -->
+  <path d="M116.556 373V139.36H163.746V329.44H232.386V139.36H279.576V329.44H348.216V139.36H395.406V373H116.556Z" fill="#F4F2F7"/>
+</svg>
