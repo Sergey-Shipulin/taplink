@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <div class="bg" aria-hidden="true"></div>
@@ -41,7 +41,6 @@
         <div class="actions">
           <a class="btn primary" href="https://wa.me/77076634540" target="_blank" rel="noopener"><b data-t="wa">Написать в WhatsApp</b> <i aria-hidden="true">→</i></a>
           <a class="btn secondary" href="https://t.me/shipulin_prime" target="_blank" rel="noopener"><b data-t="tg">Написать в Telegram</b> <i aria-hidden="true">→</i></a>
-          <a class="btn ghost" href="sergey-shipulin.vcf" download="Сергей Шипулин.vcf" id="vcard" data-t="save">Сохранить контакт</a>
         </div>
       </section>
       <div class="groups">
@@ -84,9 +83,9 @@
   <script>
   (function () {
     var T = {
-      ru: {title: 'Сергей Шипулин — контакты', desc: 'Телефон, почта, мессенджеры и соцсети в одном месте.', logo: 'ШИПУЛИН', first: 'Сергей', last: 'Шипулин', name: 'Сергей Шипулин', wa: 'Написать в WhatsApp', tg: 'Написать в Telegram', save: 'Сохранить контакт', phone: 'Телефон', mail: 'Почта', gmail: 'Почта · Gmail', g_contacts: 'Контакты', g_chat: 'Мессенджеры', g_social: 'Соцсети', g_web: 'Сайт и код', site: 'Сайт', channel: 'Telegram-канал', vcf: 'sergey-shipulin.vcf'},
-      kk: {title: 'Сергей Шипулин — байланыс', desc: 'Телефон, пошта, мессенджерлер мен әлеуметтік желілер бір жерде.', logo: 'ШИПУЛИН', first: 'Сергей', last: 'Шипулин', name: 'Сергей Шипулин', wa: 'WhatsApp-қа жазу', tg: 'Telegram-ға жазу', save: 'Контактіні сақтау', phone: 'Телефон', mail: 'Пошта', gmail: 'Пошта · Gmail', g_contacts: 'Байланыс', g_chat: 'Мессенджерлер', g_social: 'Әлеуметтік желілер', g_web: 'Сайт және код', site: 'Сайт', channel: 'Telegram-арна', vcf: 'sergey-shipulin.vcf'},
-      en: {title: 'Sergey Shipulin — contacts', desc: 'Phone, email, messengers and social media in one place.', logo: 'SHIPULIN', first: 'Sergey', last: 'Shipulin', name: 'Sergey Shipulin', wa: 'Message on WhatsApp', tg: 'Message on Telegram', save: 'Save contact', phone: 'Phone', mail: 'Email', gmail: 'Email · Gmail', g_contacts: 'Contacts', g_chat: 'Messengers', g_social: 'Social media', g_web: 'Website and code', site: 'Website', channel: 'Telegram channel', vcf: 'sergey-shipulin-en.vcf'}
+      ru: {title: 'Сергей Шипулин — контакты', desc: 'Телефон, почта, мессенджеры и соцсети в одном месте.', logo: 'ШИПУЛИН', first: 'Сергей', last: 'Шипулин', name: 'Сергей Шипулин', wa: 'Написать в WhatsApp', tg: 'Написать в Telegram', phone: 'Телефон', mail: 'Почта', gmail: 'Почта · Gmail', g_contacts: 'Контакты', g_chat: 'Мессенджеры', g_social: 'Соцсети', g_web: 'Сайт и код', site: 'Сайт', channel: 'Telegram-канал'},
+      kk: {title: 'Сергей Шипулин — байланыс', desc: 'Телефон, пошта, мессенджерлер мен әлеуметтік желілер бір жерде.', logo: 'ШИПУЛИН', first: 'Сергей', last: 'Шипулин', name: 'Сергей Шипулин', wa: 'WhatsApp-қа жазу', tg: 'Telegram-ға жазу', phone: 'Телефон', mail: 'Пошта', gmail: 'Пошта · Gmail', g_contacts: 'Байланыс', g_chat: 'Мессенджерлер', g_social: 'Әлеуметтік желілер', g_web: 'Сайт және код', site: 'Сайт', channel: 'Telegram-арна'},
+      en: {title: 'Sergey Shipulin — contacts', desc: 'Phone, email, messengers and social media in one place.', logo: 'SHIPULIN', first: 'Sergey', last: 'Shipulin', name: 'Sergey Shipulin', wa: 'Message on WhatsApp', tg: 'Message on Telegram', phone: 'Phone', mail: 'Email', gmail: 'Email · Gmail', g_contacts: 'Contacts', g_chat: 'Messengers', g_social: 'Social media', g_web: 'Website and code', site: 'Website', channel: 'Telegram channel'}
     };
     var box = document.querySelector('.langs'), btns = box.querySelectorAll('button');
     function has(l) { return Object.prototype.hasOwnProperty.call(T, l); }
@@ -106,9 +105,6 @@
       document.querySelector('meta[name=description]').content = t.desc;
       document.querySelectorAll('[data-t]').forEach(function (n) { n.textContent = t[n.dataset.t]; });
       document.querySelector('.photo img').alt = t.name;
-      var v = document.getElementById('vcard');
-      v.setAttribute('href', t.vcf);
-      v.setAttribute('download', t.name + '.vcf');
       btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l); });
     }
     btns.forEach(function (b) {

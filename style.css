@@ -39,7 +39,6 @@ h1 span{background:linear-gradient(90deg,#d07bff,#a845ff);-webkit-background-cli
 .primary{position:relative;overflow:hidden;color:#fff;background:var(--grad);border:0;box-shadow:0 10px 30px -6px rgba(155,26,255,.6),inset 0 1px 0 rgba(255,255,255,.25)}
 .primary::after{content:"";position:absolute;top:0;bottom:0;left:0;width:70px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:translateX(-80px);pointer-events:none}
 .secondary{background:rgba(255,255,255,.02);border-color:var(--line-strong)}
-.ghost{color:var(--accent)}
 .groups{display:grid;gap:16px;min-width:0}
 .group{padding:20px 8px 8px}
 .group h2{padding:0 8px 8px;font-weight:700;font-size:13px;line-height:1.4;color:var(--muted)}
@@ -57,7 +56,6 @@ footer{font-weight:500;font-size:13px;color:var(--muted);text-align:center}
 @media(hover:hover){
 .primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px -6px rgba(155,26,255,.8),inset 0 1px 0 rgba(255,255,255,.25)}
 .secondary:hover{transform:translateY(-2px);border-color:var(--accent);background:rgba(155,26,255,.12)}
-.ghost:hover{transform:translateY(-2px);background:rgba(155,26,255,.1)}
 .langs button:hover{color:#fff}
 .row:hover{background:rgba(155,26,255,.1)}
 .row:hover .ico{background:rgba(155,26,255,.32)}
@@ -67,7 +65,6 @@ footer{font-weight:500;font-size:13px;color:var(--muted);text-align:center}
 }
 .btn:active{transform:scale(.97);transition-duration:.12s}
 .secondary:active{border-color:var(--accent);background:rgba(155,26,255,.2)}
-.ghost:active{background:rgba(155,26,255,.18)}
 .row:active{transform:scale(.98);background:rgba(155,26,255,.18);transition-duration:.12s}
 .row:active .ico{background:rgba(155,26,255,.4)}
 @media(min-width:860px){
