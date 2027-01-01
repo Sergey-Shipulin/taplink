@@ -79,7 +79,7 @@
         </ul>
       </section>
     </main>
-    <footer>© <span data-t="name">Сергей Шипулин</span> · sergeyshipulin.kz</footer>
+    <footer>© <span id="year">2027</span> <span data-t="name">Сергей Шипулин</span></footer>
   </div>
   <script>
   (function () {
@@ -116,6 +116,7 @@
         history.replaceState(null, '', '?lang=' + l);
       });
     });
+    document.getElementById('year').textContent = new Date().getFullYear();
     apply(detect());
     box.hidden = false;
   })();
