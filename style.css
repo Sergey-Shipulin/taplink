@@ -72,9 +72,15 @@ footer{font-weight:500;font-size:13px;color:var(--muted);text-align:center}
 .cards{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:24px}
 .groups{grid-column:2;grid-row:1/3;gap:24px;align-content:start}
 .profile{padding:24px}
-.photo{flex:1;height:auto;min-height:297px}
+.photo{flex:1;height:auto;min-height:297px;container-type:size}
 .photo img{width:290px}
 .orbit{width:268px;height:268px;margin-left:-134px;bottom:-20px}
+@supports(width:1cqw){
+.photo>*,.photo::before{--w:min(112cqw,94cqh)}
+.photo img{width:var(--w)}
+.photo::before{width:calc(var(--w)*1.17);height:calc(var(--w)*1.17);bottom:calc(var(--w)*-.24)}
+.orbit{width:calc(var(--w)*.92);height:calc(var(--w)*.92);margin-left:calc(var(--w)*-.46);bottom:calc(var(--w)*-.07)}
+}
 }
 @media(prefers-reduced-motion:no-preference){
 .top,.card,footer{animation:rise .7s var(--ease) both}
