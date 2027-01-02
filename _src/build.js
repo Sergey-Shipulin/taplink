@@ -12,11 +12,10 @@ const T = {
 const LOCALES = { ru: 'ru_RU', kk: 'kk_KZ', en: 'en_US' }
 
 const template = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8')
-// Главная и /ru/ одинаковые, поэтому для поисковиков основной адрес у них один: главная.
-const pages = [['', 'ru'], ['ru/', 'ru'], ['kk/', 'kk'], ['en/', 'en']]
+const pages = [['ru/', 'ru'], ['kk/', 'kk'], ['en/', 'en']]
 
 for (const [dir, lang] of pages) {
-  const values = { ...T[lang], lang, locale: LOCALES[lang], url: SITE + (lang === 'ru' ? '' : dir) }
+  const values = { ...T[lang], lang, locale: LOCALES[lang], url: SITE + dir }
   const html = template
     .replace(/\{\{(\w+)\}\}/g, (_, key) => {
       if (!(key in values)) throw new Error(`Нет текста ${key} для ${lang}`)
@@ -27,4 +26,36 @@ for (const [dir, lang] of pages) {
   fs.mkdirSync(out, { recursive: true })
   fs.writeFileSync(path.join(out, 'index.html'), html)
 }
-console.log(`Готово: ${pages.map(([dir]) => '/' + dir).join(', ')}`)
+// Главная перенаправляет на /ru/ и сохраняет метки из адреса.
+// Заголовок и картинка нужны для превью ссылки в мессенджерах.
+const ru = T.ru
+fs.writeFileSync(path.join(__dirname, '..', 'index.html'), `<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>location.replace('/ru/' + location.search + location.hash)</script>
+  <noscript><meta http-equiv="refresh" content="0; url=/ru/"></noscript>
+  <title>${ru.title}</title>
+  <meta name="description" content="${ru.desc}">
+  <meta name="theme-color" content="#0b0a0e">
+  <link rel="canonical" href="${SITE}ru/">
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="${SITE}ru/">
+  <meta property="og:title" content="${ru.title}">
+  <meta property="og:description" content="${ru.desc}">
+  <meta property="og:image" content="${SITE}og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>html{background:#0b0a0e}a{color:#fff}</style>
+</head>
+<body>
+  <a href="/ru/">${ru.title}</a>
+</body>
+</html>
+`)
+console.log(`Готово: / → /ru/, ${pages.map(([dir]) => '/' + dir).join(', ')}`)
