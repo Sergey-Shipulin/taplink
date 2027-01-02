@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <div class="bg" aria-hidden="true"></div>
@@ -38,6 +38,7 @@
       <section class="card profile">
         <div class="photo"><div class="orbit"></div><img src="portrait.webp" width="900" height="884" alt="Сергей Шипулин" fetchpriority="high"></div>
         <h1><b data-t="first">Сергей</b> <span data-t="last">Шипулин</span></h1>
+        <p class="role tracker" data-t="tracker">Бизнес-трекер для малого бизнеса</p>
         <p class="role" data-t="role">Региональный менеджер из Alatau Hub branch Astana Hub</p>
         <div class="actions">
           <a class="btn primary" href="https://wa.me/77076634540" target="_blank" rel="noopener"><b data-t="wa">Написать в WhatsApp</b> <i aria-hidden="true">→</i></a>
@@ -86,9 +87,9 @@
   <script>
   (function () {
     var T = {
-      ru: {title: 'Сергей Шипулин — контакты', desc: 'Телефон, почта, мессенджеры и соцсети в одном месте.', logo: 'ШИПУЛИН', first: 'Сергей', last: 'Шипулин', name: 'Сергей Шипулин', role: 'Региональный менеджер из Alatau Hub branch Astana Hub', wa: 'Написать в WhatsApp', tg: 'Написать в Telegram', phone: 'Телефон', mail: 'Почта', g_contacts: 'Контакты', g_chat: 'Мессенджеры', g_social: 'Соцсети', g_web: 'Сайт и код', site: 'Сайт', blog: 'Мой блог', channel: 'Telegram-канал', us: 'Наша история'},
-      kk: {title: 'Сергей Шипулин — байланыс', desc: 'Телефон, пошта, мессенджерлер мен әлеуметтік желілер бір жерде.', logo: 'ШИПУЛИН', first: 'Сергей', last: 'Шипулин', name: 'Сергей Шипулин', role: 'Alatau Hub branch Astana Hub өңірлік менеджері', wa: 'WhatsApp-қа жазу', tg: 'Telegram-ға жазу', phone: 'Телефон', mail: 'Пошта', g_contacts: 'Байланыс', g_chat: 'Мессенджерлер', g_social: 'Әлеуметтік желілер', g_web: 'Сайт және код', site: 'Сайт', blog: 'Менің блогым', channel: 'Telegram-арна', us: 'Біздің тарихымыз'},
-      en: {title: 'Sergey Shipulin — contacts', desc: 'Phone, email, messengers and social media in one place.', logo: 'SHIPULIN', first: 'Sergey', last: 'Shipulin', name: 'Sergey Shipulin', role: 'Regional Manager at Alatau Hub branch Astana Hub', wa: 'Message on WhatsApp', tg: 'Message on Telegram', phone: 'Phone', mail: 'Email', g_contacts: 'Contacts', g_chat: 'Messengers', g_social: 'Social media', g_web: 'Website and code', site: 'Website', blog: 'My blog', channel: 'Telegram channel', us: 'Our story'}
+      ru: {title: 'Сергей Шипулин — контакты', desc: 'Телефон, почта, мессенджеры и соцсети в одном месте.', logo: 'ШИПУЛИН', first: 'Сергей', last: 'Шипулин', name: 'Сергей Шипулин', tracker: 'Бизнес-трекер для малого бизнеса', role: 'Региональный менеджер из Alatau Hub branch Astana Hub', wa: 'Написать в WhatsApp', tg: 'Написать в Telegram', phone: 'Телефон', mail: 'Почта', g_contacts: 'Контакты', g_chat: 'Мессенджеры', g_social: 'Соцсети', g_web: 'Сайт и код', site: 'Сайт', blog: 'Мой блог', channel: 'Telegram-канал', us: 'Наша история'},
+      kk: {title: 'Сергей Шипулин — байланыс', desc: 'Телефон, пошта, мессенджерлер мен әлеуметтік желілер бір жерде.', logo: 'ШИПУЛИН', first: 'Сергей', last: 'Шипулин', name: 'Сергей Шипулин', tracker: 'Шағын бизнеске арналған бизнес-трекер', role: 'Alatau Hub branch Astana Hub өңірлік менеджері', wa: 'WhatsApp-қа жазу', tg: 'Telegram-ға жазу', phone: 'Телефон', mail: 'Пошта', g_contacts: 'Байланыс', g_chat: 'Мессенджерлер', g_social: 'Әлеуметтік желілер', g_web: 'Сайт және код', site: 'Сайт', blog: 'Менің блогым', channel: 'Telegram-арна', us: 'Біздің тарихымыз'},
+      en: {title: 'Sergey Shipulin — contacts', desc: 'Phone, email, messengers and social media in one place.', logo: 'SHIPULIN', first: 'Sergey', last: 'Shipulin', name: 'Sergey Shipulin', tracker: 'Business tracker for small businesses', role: 'Regional Manager at Alatau Hub branch Astana Hub', wa: 'Message on WhatsApp', tg: 'Message on Telegram', phone: 'Phone', mail: 'Email', g_contacts: 'Contacts', g_chat: 'Messengers', g_social: 'Social media', g_web: 'Website and code', site: 'Website', blog: 'My blog', channel: 'Telegram channel', us: 'Our story'}
     };
     var box = document.querySelector('.langs'), btns = box.querySelectorAll('button');
     function apply(l) {
