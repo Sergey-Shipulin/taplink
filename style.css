@@ -19,9 +19,8 @@ svg{display:block}
 .logo{font-weight:700;font-size:16px;line-height:22px;letter-spacing:.18em;margin-right:-.18em}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:40px;padding:0 4px}
 .langs{display:flex;padding:3px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface)}
-.langs[hidden]{display:none}
-.langs button{min-width:44px;height:34px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--soft);font:700 13px/1 Manrope,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s,background .25s}
-.langs button[aria-pressed=true]{color:#fff;background:var(--grad)}
+.langs a{display:flex;align-items:center;justify-content:center;text-decoration:none;min-width:44px;height:34px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--soft);font:700 13px/1 Manrope,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s,background .25s}
+.langs a[aria-current]{color:#fff;background:var(--grad)}
 h1 b,.btn b{font-weight:inherit}
 .cards{display:grid;gap:16px;width:100%}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:32px;min-width:0}
@@ -58,7 +57,7 @@ footer{font-weight:500;font-size:13px;color:var(--muted);text-align:center}
 @media(hover:hover){
 .primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px -6px rgba(155,26,255,.8),inset 0 1px 0 rgba(255,255,255,.25)}
 .secondary:hover{transform:translateY(-2px);border-color:var(--accent);background:rgba(155,26,255,.12)}
-.langs button:hover{color:#fff}
+.langs a:hover{color:#fff}
 .row:hover{background:rgba(155,26,255,.1)}
 .row:hover .ico{background:rgba(155,26,255,.32)}
 .row:hover .ico svg{transform:scale(1.15)}
