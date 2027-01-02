@@ -58,4 +58,12 @@ fs.writeFileSync(path.join(__dirname, '..', 'index.html'), `<!doctype html>
 </body>
 </html>
 `)
+// Карта сайта для поисковиков: три языковые версии, дата — день сборки
+const day = new Date().toISOString().slice(0, 10)
+fs.writeFileSync(path.join(__dirname, '..', 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${pages.map(([dir]) => `  <url><loc>${SITE}${dir}</loc><lastmod>${day}</lastmod></url>`).join('\n')}
+</urlset>
+`)
+fs.writeFileSync(path.join(__dirname, '..', 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`)
 console.log(`Готово: / → /ru/, ${pages.map(([dir]) => '/' + dir).join(', ')}`)
